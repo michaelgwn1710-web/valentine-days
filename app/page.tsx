@@ -8,7 +8,7 @@ import InteractionFlow from '@/components/InteractionFlow';
 export default function Home() {
   const [showLetter, setShowLetter] = useState(false);
 const [showGallery, setShowGallery] = useState(false);
-const [musicStarted, setMusicStarted] = useState(false);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userImages = [
     '/1.jpg',
