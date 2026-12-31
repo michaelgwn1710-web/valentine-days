@@ -384,12 +384,9 @@ const TypewriterStep = ({ onComplete }: { onComplete: () => void }) => {
     );
 };
 
-export default function InteractionFlow({ onFlowComplete }: { onFlowComplete: () => void }) {
+export default function InteractionFlow({ onFlowComplete, onStartMusic }: { onFlowComplete: () => void; onStartMusic: () => void }) {
     const [step, setStep] = useState(1);
-    const [musicStarted, setMusicStarted] = useState(false);
-
-const startMusic = () => setMusicStarted(true);
-
+    
     return (
         <div className="fixed inset-0 z-50 bg-[#060010] flex items-center justify-center overflow-hidden">
             {/* Visual background layers */}
@@ -397,16 +394,14 @@ const startMusic = () => setMusicStarted(true);
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
 
             <BackgroundHearts />
-            {musicStarted && (
-    <audio src="/love.mp3" autoPlay loop />
-)}
+            
 
             <AnimatePresence mode="wait">
                 {step === 1 && (
                     <LoveModeStep
     key="step1"
     onComplete={() => setStep(2)}
-    onStartMusic={startMusic}
+    onStartMusic={onStartMusic}
 />
             )}  
                 {step === 2 && (
