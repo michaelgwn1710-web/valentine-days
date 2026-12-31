@@ -35,7 +35,6 @@ const [showGallery, setShowGallery] = useState(false);
         <InteractionFlow
   onFlowComplete={() => setShowLetter(true)}
   onStartMusic={() => {
-    setMusicStarted(true);
     audioRef.current?.play();
   }}
 />
