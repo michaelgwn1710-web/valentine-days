@@ -44,7 +44,7 @@ const BackgroundHearts = () => {
 };
 
 // --- Step 1: Love Mode ---
-const LoveModeStep = ({ onComplete }: { onComplete: () => void }) => {
+const LoveModeStep = ({ onComplete, onStartMusic }: { onComplete: () => void; onStartMusic: () => void }) => {
     const [isOn, setIsOn] = useState(false);
 
     useEffect(() => {
@@ -80,7 +80,10 @@ const LoveModeStep = ({ onComplete }: { onComplete: () => void }) => {
                     </span>
 
                     <button
-                        onClick={() => setIsOn(!isOn)}
+                        onClick={() => {
+    if (!isOn) onStartMusic();
+    setIsOn(!isOn);
+}}
                         className={`group relative w-32 h-16 rounded-full transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] p-1.5 focus:outline-none ${isOn ? 'bg-red-500 shadow-[0_0_30px_rgba(239,68,68,0.5)]' : 'bg-white/10'
                             }`}
                     >
@@ -383,6 +386,9 @@ const TypewriterStep = ({ onComplete }: { onComplete: () => void }) => {
 
 export default function InteractionFlow({ onFlowComplete }: { onFlowComplete: () => void }) {
     const [step, setStep] = useState(1);
+    const [musicStarted, setMusicStarted] = useState(false);
+
+const startMusic = () => setMusicStarted(true);
 
     return (
         <div className="fixed inset-0 z-50 bg-[#060010] flex items-center justify-center overflow-hidden">
@@ -391,6 +397,9 @@ export default function InteractionFlow({ onFlowComplete }: { onFlowComplete: ()
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
 
             <BackgroundHearts />
+            {musicStarted && (
+    <audio src="/love.mp3" autoPlay loop />
+)}
 
             <AnimatePresence mode="wait">
                 {step === 1 && (
