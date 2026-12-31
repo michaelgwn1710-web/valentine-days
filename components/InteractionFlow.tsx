@@ -408,7 +408,7 @@ const startMusic = () => setMusicStarted(true);
     onComplete={() => setStep(2)}
     onStartMusic={startMusic}
 />
-                {step === 2 && (
+            )}    {step === 2 && (
                     <TicTacToeStep key="step2" onComplete={() => setStep(3)} />
                 )}
                 {step === 3 && (
