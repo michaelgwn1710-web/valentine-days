@@ -98,7 +98,10 @@ const [showGallery, setShowGallery] = useState(false);
           </div>
 
           <button
-            onClick={() => setShowGallery(true)}
+            onClick={() => {
+  audioRef.current?.pause();
+  setShowGallery(true);
+}}
             className="mt-12 rounded-full border border-pink-300 px-8 py-3 text-pink-200 transition duration-300 hover:bg-pink-300 hover:text-black"
           >
             Open Our Memories ✨
