@@ -1,14 +1,15 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import DomeGallery from '@/components/DomeGallery';
 import InteractionFlow from '@/components/InteractionFlow';
 
 export default function Home() {
   const [showLetter, setShowLetter] = useState(false);
-  const [showGallery, setShowGallery] = useState(false);
-
+const [showGallery, setShowGallery] = useState(false);
+const [musicStarted, setMusicStarted] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const userImages = [
     '/1.jpg',
     '/2.jpg',
@@ -28,11 +29,16 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen w-full bg-[#060010] text-white">
+  <main className="min-h-screen w-full bg-[#060010] text-white">
+    <audio ref={audioRef} src="/love.mp3" loop preload="auto" />
       {!showLetter ? (
         <InteractionFlow
-          onFlowComplete={() => setShowLetter(true)}
-        />
+  onFlowComplete={() => setShowLetter(true)}
+  onStartMusic={() => {
+    setMusicStarted(true);
+    audioRef.current?.play();
+  }}
+/>
       ) : !showGallery ? (
         <section className="flex min-h-screen flex-col items-center justify-center px-6 py-16 text-center">
           <div className="mb-8 text-4xl">✨</div>
